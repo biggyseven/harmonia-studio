@@ -4,23 +4,31 @@ Dernière mise à jour : 2026-12-05
 
 ## Statut
 
-**Phase :** initialisation et cadrage produit  
+**Phase :** cadrage produit  
 **Nom :** Harmonia (provisoire)  
 **Dépôt :** privé, branche principale `main`
 
 ## Ce qui existe
 
 - Une première maquette HTML autonome créée pour explorer une direction visuelle.
-- Trois familles de cas d'usage identifiées : intérieur, extérieur et professionnel.
+- Trois domaines envisagés : intérieur, extérieur et professionnel.
 - Le dépôt GitHub privé `biggyseven/harmonia-studio`.
+- Un document de cadrage produit dans `docs/PRODUCT_BRIEF.md`.
 
-## Ce qui n'est pas encore fait
+## Décision confirmée
 
-- Audit technique de la maquette et intégration de celle-ci dans le dépôt.
-- Définition du problème prioritaire et du premier utilisateur cible.
-- Définition du MVP et de ses critères de validation.
-- Choix de la stack technique.
-- Tests automatisés et stratégie de déploiement.
+- **Premier domaine à explorer : intérieur résidentiel.**
+- L'extérieur et les espaces professionnels restent dans la vision, mais sont hors du premier périmètre de développement.
+- Cette décision ne valide pas encore le problème utilisateur ni le périmètre du MVP.
+
+## Ce qui reste à faire
+
+- Auditer la maquette HTML existante et décider si elle mérite d'être intégrée.
+- Choisir le profil d'utilisateur résidentiel et le premier scénario concret (pièce et besoin).
+- Vérifier le problème auprès d'utilisateurs potentiels.
+- Définir le MVP et ses critères de validation.
+- Choisir la stack technique après l'audit.
+- Préparer les tests et la stratégie de déploiement.
 
 ## Décisions de méthode
 
@@ -32,4 +40,4 @@ Dernière mise à jour : 2026-12-05
 
 ## Prochaine étape
 
-Auditer la maquette existante, puis choisir un premier scénario utilisateur concret à résoudre. Aucun choix de stack ne doit être considéré comme définitif avant cet audit.
+Auditer la maquette HTML existante, puis définir le premier scénario utilisateur résidentiel. Aucun choix de stack ne doit être considéré comme définitif avant cet audit.

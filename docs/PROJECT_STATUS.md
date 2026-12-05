@@ -15,16 +15,17 @@ Dernière mise à jour : 2026-12-05
 - Le dépôt GitHub privé `biggyseven/harmonia-studio`.
 - Un document de cadrage produit dans `docs/PRODUCT_BRIEF.md`.
 
-## Décision confirmée
+## Décisions confirmées
 
-- **Premier domaine à explorer : intérieur résidentiel.**
+- **Premier domaine : intérieur résidentiel.**
+- **Première pièce : salon.**
 - L'extérieur et les espaces professionnels restent dans la vision, mais sont hors du premier périmètre de développement.
-- Cette décision ne valide pas encore le problème utilisateur ni le périmètre du MVP.
+- Le choix du salon ne valide pas encore le problème utilisateur ni le périmètre du MVP.
 
 ## Ce qui reste à faire
 
 - Auditer la maquette HTML existante et décider si elle mérite d'être intégrée.
-- Choisir le profil d'utilisateur résidentiel et le premier scénario concret (pièce et besoin).
+- Définir le profil utilisateur et le scénario précis autour du salon.
 - Vérifier le problème auprès d'utilisateurs potentiels.
 - Définir le MVP et ses critères de validation.
 - Choisir la stack technique après l'audit.
@@ -40,4 +41,4 @@ Dernière mise à jour : 2026-12-05
 
 ## Prochaine étape
 
-Auditer la maquette HTML existante, puis définir le premier scénario utilisateur résidentiel. Aucun choix de stack ne doit être considéré comme définitif avant cet audit.
+Auditer la maquette existante, puis préciser le profil utilisateur et le problème concret à résoudre pour l'aménagement d'un salon. Aucun choix de stack ne doit être considéré comme définitif avant cet audit.

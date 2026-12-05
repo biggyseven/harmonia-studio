@@ -3,43 +3,39 @@
 Dernière mise à jour : 2026-12-05
 
 ## Statut
+**Phase :** première interface interactive en cours de validation  
+**Domaine prioritaire :** intérieur résidentiel, salon  
+**Dépôt :** public, branche principale `main`
 
-**Phase :** cadrage produit  
-**Nom :** Harmonia (provisoire)  
-**Dépôt :** privé, branche principale `main`
+## Réalisé dans cette itération
+- Refonte de `index.html` en application web autonome, sans étape de compilation.
+- Navigation entre vue d'ensemble, projets, atelier de conception et inspirations.
+- Création de projets avec nom et type d'espace.
+- Liste des projets et filtres.
+- Sauvegarde locale des projets et dispositions dans le navigateur via localStorage.
+- Atelier 2D interactif : sélection, déplacement des meubles, ajout, duplication, suppression, dimensions de pièce et zoom.
+- Vue volumétrique 3D CSS conceptuelle.
+- Mise en page responsive pour ordinateur, tablette et mobile.
+- États de démonstration et avertissements sur les limites des mesures et de la visualisation.
 
-## Ce qui existe
+## Limites connues
+- Les projets sont enregistrés uniquement dans le navigateur utilisé. Aucun compte, serveur ou synchronisation multi-appareils.
+- La vue 3D est une représentation CSS illustrative, non un moteur 3D géométrique et elle n'est pas synchronisée avec chaque modification du plan 2D.
+- Les dimensions du mobilier, portes et fenêtres ne sont pas encore configurables précisément.
+- L'outil ne produit pas de plans techniques certifiés et ne remplace pas une validation professionnelle.
+- Les inspirations sont des exemples statiques.
+- Les tests multi-navigateurs et appareils réels restent à effectuer.
 
-- Une première maquette HTML autonome créée pour explorer une direction visuelle.
-- Trois domaines envisagés : intérieur, extérieur et professionnel.
-- Le dépôt GitHub privé `biggyseven/harmonia-studio`.
-- Un document de cadrage produit dans `docs/PRODUCT_BRIEF.md`.
+## À vérifier
+1. Ouvrir le site GitHub Pages après un déploiement réussi.
+2. Tester création, sauvegarde, rechargement et suppression de projets dans le navigateur.
+3. Tester le déplacement des meubles à la souris et au tactile.
+4. Contrôler l'affichage sur petits écrans.
+5. Décider, après ces tests, si un moteur 3D dédié est réellement justifié.
 
-## Décisions confirmées
-
-- **Premier domaine : intérieur résidentiel.**
-- **Première pièce : salon.**
-- **Premier profil à explorer :** personne qui possède déjà un salon meublé et souhaite mieux organiser l'espace avec ses meubles actuels.
-- L'extérieur et les espaces professionnels restent dans la vision, mais sont hors du premier périmètre de développement.
-- Le problème précis et le périmètre du MVP restent à valider.
-
-## Ce qui reste à faire
-
-- Auditer la maquette HTML existante et décider si elle mérite d'être intégrée.
-- Décrire le problème concret de réorganisation d'un salon déjà meublé.
-- Vérifier le problème auprès d'utilisateurs potentiels.
-- Définir le MVP et ses critères de validation.
-- Choisir la stack technique après l'audit.
-- Préparer les tests et la stratégie de déploiement.
-
-## Décisions de méthode
-
-- Ne pas développer les trois domaines en parallèle sans validation.
-- Ne pas ajouter de fonctions décoratives ou coûteuses sans bénéfice démontrable.
-- Préserver les étapes stables avec des commits Git explicites.
-- Documenter les décisions structurantes et les limites connues.
-- Garder une distinction nette entre visualisation indicative et plans techniques validés.
-
-## Prochaine étape
-
-Auditer la maquette existante, puis préciser le problème concret à résoudre pour une personne qui souhaite réorganiser son salon avec ses meubles actuels. Aucun choix de stack ne doit être considéré comme définitif avant cet audit.
+## Principes produit
+- Le salon reste le premier cas d'usage.
+- Ne pas développer les espaces extérieurs et professionnels dans cette étape.
+- Prioriser les fonctions qui aident à réorganiser un espace réel.
+- Distinguer mesures réelles, estimations et représentations visuelles.
+- Éviter les dépendances et services payants sans bénéfice démontré.

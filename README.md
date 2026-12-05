@@ -1,38 +1,31 @@
 # Harmonia Studio
 
-Application de conception et de planification d'aménagement intérieur, extérieur et professionnel.
+Harmonia est une expérience de conception et de réorganisation d'espaces. Le premier cas d'usage exploré est le salon résidentiel déjà meublé.
 
-> **Nom de travail :** Harmonia. Le nom et l'identité de marque restent à valider.
+## Version actuelle
 
-## Vision
+Le dépôt contient une première interface web interactive autonome dans `index.html`.
 
-Aider un utilisateur à transformer un espace réel en projet d'aménagement compréhensible et planifiable : observer, mesurer, organiser les contraintes, explorer des implantations et préparer les décisions.
+Fonctions présentes :
+- navigation entre les espaces de l'application ;
+- création et consultation de projets ;
+- sauvegarde locale dans le navigateur ;
+- plan 2D de démonstration avec mobilier déplaçable ;
+- vue volumétrique 3D illustrative ;
+- mise en page responsive.
 
-Harmonia ne doit pas se limiter à produire de belles images. La priorité est de résoudre un problème concret de planification.
+## Démarrer
 
-## Périmètre exploré
+Ouvrir `index.html` dans un navigateur moderne. Aucune installation ni compilation n'est nécessaire.
 
-- **Intérieur :** pièces, logements, cuisines et salles d'eau.
-- **Extérieur :** jardins, cours, terrasses et espaces verts.
-- **Professionnel :** bureaux, commerces, restaurants et salons.
+Pour publier avec GitHub Pages, activer Pages avec GitHub Actions dans les paramètres du dépôt et vérifier le workflow de déploiement.
 
-Ces trois domaines partagent un socle potentiel. Leur pertinence et leur ordre de traitement devront être validés avant d'élargir le produit.
+## Limites importantes
 
-## Principes de développement
+Cette version est un prototype d'interface interactive, pas encore un outil professionnel de conception architecturale. Les projets restent locaux au navigateur. La vue 3D est illustrative et n'est pas synchronisée avec les manipulations 2D. Les dimensions sont indicatives. Aucun plan généré ne doit être utilisé comme plan d'exécution.
 
-1. Aucune fonctionnalité ajoutée sans problème utilisateur clairement identifié.
-2. Analyser la valeur, la complexité, les coûts et les dépendances avant de développer.
-3. Concevoir une première version légère, maintenable et testable.
-4. Privilégier une expérience adaptée aux connexions lentes et envisager le fonctionnement local lorsque cela apporte une vraie valeur.
-5. Distinguer clairement les mesures réelles, les estimations et les visualisations.
-6. Ne pas présenter les concepts d'aménagement comme des plans d'exécution architecturaux ou structurels certifiés.
+## Produit et décisions
 
-## État actuel
+Voir [docs/PRODUCT_BRIEF.md](docs/PRODUCT_BRIEF.md) et [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
 
-Le dépôt vient d'être initialisé. Une première maquette HTML autonome existe comme exploration visuelle, mais elle n'est pas encore intégrée à ce dépôt ni considérée comme une base technique validée.
-
-Voir [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
-
-## Démarrage
-
-La stack technique n'est pas encore arrêtée. Elle sera choisie après l'audit de la maquette et la définition du premier parcours utilisateur.
+Harmonia doit résoudre un problème concret avant d'élargir son périmètre. Le premier objectif est d'aider une personne à mieux organiser son salon avec ses meubles existants.

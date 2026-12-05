@@ -16,16 +16,16 @@ Le nom Harmonia reste provisoire.
 - **Extérieur :** cour, jardin, terrasse, espace vert, piscine.
 - **Professionnel :** bureau, boutique, restaurant, salon et autres espaces commerciaux.
 
-Ces trois terrains sont une ambition de périmètre, pas une obligation pour la première version.
+**Décision de cadrage :** l'intérieur résidentiel est retenu comme premier domaine à explorer et à valider. L'extérieur et le professionnel restent dans la vision à plus long terme, mais ne font pas partie du premier périmètre de développement.
 
 ## 3. Problème à valider
 
 Hypothèse principale :
 
-> Les personnes qui veulent aménager un espace ont du mal à passer d'une idée ou d'une pièce réelle à un plan compréhensible, cohérent avec les dimensions, les contraintes et le budget.
+> Les personnes qui veulent aménager une pièce de leur logement ont du mal à passer d'une idée ou d'une pièce réelle à une proposition d'aménagement compréhensible, cohérente avec les dimensions, les contraintes et le budget.
 
 Questions à vérifier auprès de futurs utilisateurs :
-- Comment préparent-ils actuellement un aménagement ?
+- Comment préparent-ils actuellement l'aménagement d'une pièce ?
 - Qu'est-ce qui leur fait perdre le plus de temps ou d'argent ?
 - Utilisent-ils du papier, des applications, des artisans, des architectes ou des images d'inspiration ?
 - Ont-ils surtout besoin de visualiser, de mesurer, de placer des éléments ou d'estimer les coûts ?
@@ -46,9 +46,9 @@ Aucune de ces hypothèses ne doit être considérée comme validée sans retours
 ## 5. Pistes de capacités à évaluer
 
 Ces pistes ne constituent pas encore le périmètre du MVP :
-- Décrire un espace et ses dimensions.
-- Enregistrer les contraintes visibles et connues : portes, fenêtres, murs, accès, éléments fixes.
-- Tester différentes organisations d'un espace sur un plan 2D.
+- Décrire une pièce et saisir ses dimensions.
+- Enregistrer les contraintes connues : portes, fenêtres, murs, accès et éléments fixes.
+- Tester différentes organisations d'une pièce sur un plan 2D.
 - Visualiser une proposition en 3D si cela apporte une valeur démontrable.
 - Préparer une liste d'éléments, matériaux et coûts estimatifs.
 - Exporter ou partager un projet.
@@ -61,7 +61,8 @@ Les estimations de prix devront être présentées comme indicatives, avec leur 
 
 ## 7. Questions stratégiques encore ouvertes
 
-- Quel utilisateur et quel cas d'usage doivent être prioritaires ?
+- Quel profil d'utilisateur résidentiel doit-on servir en premier ?
+- Quelle pièce et quelle situation concrète doit-on prendre comme premier scénario ?
 - Quel problème précis justifierait l'utilisation répétée de Harmonia ?
 - Quelle est la plus petite expérience utile que l'on puisse tester ?
 - Quelles fonctions doivent fonctionner sans connexion ?
@@ -72,7 +73,7 @@ Les estimations de prix devront être présentées comme indicatives, avec leur 
 ## 8. Prochaine séquence de travail
 
 1. Auditer la maquette HTML existante avant de la reprendre ou de la remplacer.
-2. Définir un premier utilisateur cible et un scénario concret.
+2. Choisir un profil d'utilisateur résidentiel et une pièce comme premier scénario.
 3. Vérifier le problème avec quelques utilisateurs potentiels.
 4. Délimiter le MVP selon les résultats.
 5. Choisir la stack technique après cet audit.
@@ -81,7 +82,7 @@ Les estimations de prix devront être présentées comme indicatives, avec leur 
 ## 9. État actuel
 
 - Dépôt GitHub privé initialisé.
-- README, statut du projet et règles d'exclusion Git présents.
+- README, statut du projet, règles d'exclusion Git et ce cadrage présents.
 - Une première maquette HTML autonome a été réalisée, mais elle n'a pas encore été intégrée au dépôt.
-- Stack technique non choisie.
-- Problème prioritaire et MVP non validés.
+- Premier domaine retenu : intérieur résidentiel.
+- Problème précis, utilisateur cible, MVP et stack technique non validés.

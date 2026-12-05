@@ -19,21 +19,23 @@ Le nom Harmonia reste provisoire.
 **Décisions de cadrage :**
 - Premier domaine : intérieur résidentiel.
 - Première pièce étudiée : **le salon**.
+- Premier profil à explorer : une personne qui possède déjà un salon meublé et souhaite mieux organiser l'espace avec ses meubles actuels, sans devoir tout remplacer.
 - L'extérieur et les espaces professionnels restent dans la vision à plus long terme, mais ne font pas partie du premier périmètre de développement.
 
-Le choix du salon fixe le terrain d'exploration, pas encore la solution ni les fonctionnalités du MVP.
+Ce choix fixe un premier scénario d'étude. Il ne valide pas encore le problème utilisateur ni les fonctionnalités du MVP.
 
 ## 3. Problème à valider
 
 Hypothèse principale :
 
-> Les personnes qui veulent aménager leur salon ont du mal à passer d'une pièce réelle ou d'une idée à une proposition d'aménagement compréhensible, cohérente avec les dimensions, les contraintes, les meubles et le budget.
+> Une personne qui possède déjà un salon meublé peut avoir du mal à trouver une disposition plus pratique et harmonieuse de ses meubles, en tenant compte des dimensions de la pièce, des ouvertures, des passages et de ses habitudes.
 
 Questions à vérifier auprès de futurs utilisateurs :
-- Comment préparent-ils actuellement l'aménagement ou le réaménagement de leur salon ?
-- Qu'est-ce qui leur fait perdre le plus de temps ou d'argent ?
-- Utilisent-ils du papier, des applications, des artisans, des architectes ou des images d'inspiration ?
-- Ont-ils surtout besoin de visualiser, de mesurer, de placer les meubles ou d'estimer les coûts ?
+- Qu'est-ce qui les gêne dans la disposition actuelle de leur salon ?
+- Ont-ils déjà essayé de déplacer les meubles ou de faire un plan ?
+- Qu'est-ce qui les empêche de choisir une meilleure disposition ?
+- Ont-ils besoin de vérifier les dimensions et les passages avant de déplacer les meubles ?
+- Une visualisation préalable leur éviterait-elle des efforts ou des achats inutiles ?
 - Pour quelle partie seraient-ils prêts à payer ?
 
 Aucune de ces hypothèses ne doit être considérée comme validée sans retours concrets.
@@ -53,6 +55,7 @@ Aucune de ces hypothèses ne doit être considérée comme validée sans retours
 Ces pistes ne constituent pas encore le périmètre du MVP :
 - Décrire un salon et saisir ses dimensions.
 - Enregistrer les contraintes connues : portes, fenêtres, murs, accès et éléments fixes.
+- Décrire les meubles existants et leurs dimensions.
 - Tester différentes organisations des meubles sur un plan 2D.
 - Visualiser une proposition en 3D si cela apporte une valeur démontrable.
 - Préparer une liste d'éléments, matériaux et coûts estimatifs.
@@ -66,8 +69,8 @@ Les estimations de prix devront être présentées comme indicatives, avec leur 
 
 ## 7. Questions stratégiques encore ouvertes
 
-- Quel profil d'utilisateur doit-on servir en premier : personne qui emménage, qui rénove ou qui veut simplement réorganiser son salon ?
-- Quel problème précis justifierait l'utilisation répétée de Harmonia ?
+- Quel problème précis dans la disposition actuelle du salon est le plus pénible ?
+- Quel est le minimum d'informations qu'un utilisateur peut fournir facilement ?
 - Quelle est la plus petite expérience utile que l'on puisse tester ?
 - Quelles fonctions doivent fonctionner sans connexion ?
 - Quelle part du produit doit être en 2D, en 3D ou assistée par IA ?
@@ -77,7 +80,7 @@ Les estimations de prix devront être présentées comme indicatives, avec leur 
 ## 8. Prochaine séquence de travail
 
 1. Auditer la maquette HTML existante avant de la reprendre ou de la remplacer.
-2. Définir le profil utilisateur et le scénario précis autour du salon.
+2. Décrire précisément le scénario de réorganisation d'un salon déjà meublé.
 3. Vérifier le problème avec quelques utilisateurs potentiels.
 4. Délimiter le MVP selon les résultats.
 5. Choisir la stack technique après cet audit.
@@ -90,4 +93,5 @@ Les estimations de prix devront être présentées comme indicatives, avec leur 
 - Une première maquette HTML autonome a été réalisée, mais elle n'a pas encore été intégrée au dépôt.
 - Premier domaine retenu : intérieur résidentiel.
 - Première pièce retenue : salon.
-- Problème précis, utilisateur cible, MVP et stack technique non validés.
+- Premier profil exploratoire : personne souhaitant réorganiser son salon meublé avec ses meubles existants.
+- Problème précis, MVP et stack technique non validés.

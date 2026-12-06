@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harmonia Studio — démo du moteur spatial</title>
+<style>
+  :root{--ink:#262b24;--muted:#85877e;--paper:#f3f1eb;--surface:#fffefa;--olive:#68745b;--olive-dark:#354132;--line:#e7e4da;--clay:#b77c64;--err:#c0392b;--warn:#c98a3a;--ok:#5a7d52}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:14px;line-height:1.5}
+  header{padding:18px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);background:var(--surface)}
+  header h1{font-size:18px;margin:0 0 4px}
+  header p{margin:0;color:var(--muted);font-size:12px}
+  main{display:grid;grid-template-columns:1fr 320px;gap:0;min-height:calc(100vh - 70px)}
+  @media (max-width:900px){main{grid-template-columns:1fr}}
+  .stage{padding:24px;display:flex;flex-direction:column;gap:16px}
+  .stage h2{font-size:13px;margin:0;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
+  .canvas-wrap{flex:1;background:#eeece5;background-image:radial-gradient(#d6d3ca .7px,transparent .7px);background-size:14px 14px;border-radius:6px;display:grid;place-items:center;padding:24px;overflow:hidden;min-height:420px}
+  .room{position:relative;background:#e2d7c6;border:10px solid #59604f;touch-action:none;width:min(100%,560px);aspect-ratio:5/4;box-shadow:0 12px 30px #34392b1c}
+  .room .dim{position:absolute;font-size:11px;color:#69705f;font-weight:600}
+  .room .dim-top{top:-22px;left:50%;transform:translateX(-50%)}
+  .room .dim-left{left:-38px;top:50%;transform:rotate(-90deg) translateY(-50%);transform-origin:left center}
+  .opening{position:absolute;background:#eeece5}
+  .door{height:8px;left:10%;top:-9px;width:18%;border-left:2px solid #9d896d}
+  .door::after{content:'';position:absolute;left:0;top:0;width:18px;height:18px;border:1.5px dashed #9d896d;border-left:0;border-bottom:0;border-radius:0 18px 0 0;background:transparent}
+  .window{height:8px;right:10%;top:-9px;width:30%;border-top:3px solid #9eb2a6;border-bottom:2px solid #9eb2a6}
+  .item{position:absolute;display:grid;place-items:center;border:1px solid #66735b;background:#89947b;color:#fff;font-size:10px;text-align:center;cursor:move;user-select:none;touch-action:none;border-radius:3px;transition:box-shadow .12s}
+  .item.selected{outline:2px solid var(--clay);outline-offset:2px}
+  .item.colliding{outline:2px solid var(--err);outline-offset:2px;background:#b35a4a}
+  .panel{background:var(--surface);border-left:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:16px;overflow:auto}
+  .panel h2{font-size:12px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin:0}
+  .report{font-size:13px}
+  .report .summary{font-weight:600;margin-bottom:10px}
+  .report .summary.ok{color:var(--ok)}
+  .report .summary.err{color:var(--err)}
+  .finding{padding:8px 10px;border-radius:4px;margin-bottom:6px;font-size:12px;line-height:1.45}
+  .finding.error{background:#fbeae7;color:#a83222;border-left:3px solid var(--err)}
+  .finding.warning{background:#fdf3e3;color:#946012;border-left:3px solid var(--warn)}
+  .finding strong{display:block;margin-bottom:2px;font-size:10px;letter-spacing:.5px;text-transform:uppercase;opacity:.8}
+  .tools{display:flex;flex-wrap:wrap;gap:8px}
+  .tools button{padding:8px 12px;border:1px solid var(--line);background:#fff;border-radius:4px;font-size:12px;cursor:pointer}
+  .tools button:hover{background:#f0ede2}
+  .tools button.primary{background:var(--olive);color:#fff;border-color:var(--olive)}
+  .hint{font-size:11px;color:var(--muted);line-height:1.6}
+  .hint b{color:var(--ink)}
+  .legend{display:flex;gap:12px;font-size:11px;flex-wrap:wrap;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .legend i{width:12px;height:12px;border-radius:2px;display:inline-block}
+  .legend .ok{background:var(--ok)} .legend .err{background:var(--err)} .legend .warn{background:var(--warn)}
+  footer{padding:10px clamp(16px,4vw,48px);font-size:10px;color:var(--muted);border-top:1px solid var(--line);background:var(--surface)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Harmonia Studio — démo du moteur spatial</h1>
+  <p>Cette page charge le moteur (géométrie, validation, layout, persistance) en ESM pur et valide une disposition de salon en temps réel. Aucune dépendance externe, aucun bundler.</p>
+</header>
+<main>
+  <section class="stage">
+    <h2>Plan 2D — salon 5,00 × 4,00 m</h2>
+    <div class="canvas-wrap">
+      <div class="room" id="room">
+        <span class="dim dim-top" id="dimTop">5,00 m</span>
+        <span class="dim dim-left" id="dimLeft">4,00 m</span>
+        <div class="opening door"></div>
+        <div class="opening window"></div>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i class="ok"></i> conforme</span>
+      <span><i class="err"></i> erreur (bloquant)</span>
+      <span><i class="warn"></i> avertissement</span>
+      <span style="margin-left:auto">Glissez les meubles. Le contrôle rouge signale une collision ou un hors-pièce.</span>
+    </div>
+  </section>
+  <aside class="panel">
+    <h2>Validation en direct</h2>
+    <div class="report" id="report"></div>
+    <h2>Actions</h2>
+    <div class="tools">
+      <button class="primary" id="btnValidate">Valider</button>
+      <button id="btnSnap">Aimanter au mur</button>
+      <button id="btnReset">Réinitialiser</button>
+      <button id="btnSave">Sauvegarder (navigateur)</button>
+      <button id="btnLoad">Recharger</button>
+    </div>
+    <h2>Meuble sélectionné</h2>
+    <div id="sel" class="hint">Cliquez sur un meuble pour le sélectionner.</div>
+    <h2>Suggestions déterministes</h2>
+    <div id="suggestions" class="hint">Cliquez sur « Valider » pour générer des suggestions.</div>
+    <p class="hint">Le moteur ne certifie pas le plan. Les indications portent sur les contraintes de base (dimensions, collisions, balayage des portes, passages).</p>
+  </aside>
+</main>
+<footer>Harmonia Studio · moteur spatial v0.2 · ESM natif · <span id="storeInfo">stockage : détection en cours…</span></footer>
+
+<script type="module">
+import { createRoom } from '../src/domain/room.js';
+import { createLayout, addFurniture } from '../src/domain/layout.js';
+import { createFurniture } from '../src/domain/furniture.js';
+import { getCategory } from '../src/domain/catalog.js';
+import { validateLayout, summarize } from '../src/validation/index.js';
+import { deterministicProvider, explainFinding } from '../src/ai/index.js';
+import { startEditing, add, move, rotate, remove, undoCtrl, redoCtrl, canUndoCtrl, canRedoCtrl, validate, snapshot, snap, align } from '../src/layout/controller.js';
+import { createRepository } from '../src/persistence/index.js';
+import { formatLength } from '../src/core/units.js';
+
+const ROOM_W = 5, ROOM_L = 4;
+const room = createRoom({
+  width: ROOM_W, length: ROOM_L,
+  openings: [
+    { kind: 'door', wall: 'south', offset: 0.5, width: 0.9, swing: 'inward', hinge: 'left' },
+    { kind: 'window', wall: 'north', offset: 1.7, width: 1.6, height: 1.2, sillHeight: 0.9 },
+  ],
+});
+
+function initialLayout() {
+  let l = createLayout({ name: 'Salon' });
+  l = addFurniture(l, createFurniture(getCategory('rug'), { x: 2.5, y: 2 }));
+  l = addFurniture(l, createFurniture(getCategory('sofa-3seat'), { x: 2.5, y: 3.5 }));
+  l = addFurniture(l, createFurniture(getCategory('coffee-table'), { x: 2.5, y: 2.4 }));
+  l = addFurniture(l, createFurniture(getCategory('tv-unit'), { x: 2.5, y: 0.3 }));
+  l = addFurniture(l, createFurniture(getCategory('plant'), { x: 4.4, y: 3.6 }));
+  return l;
+}
+
+let ctrl = startEditing(room, initialLayout());
+let selectedId = null;
+let drag = null;
+
+const roomEl = document.getElementById('room');
+const reportEl = document.getElementById('report');
+const selEl = document.getElementById('sel');
+const suggestionsEl = document.getElementById('suggestions');
+
+function m2p(m, roomPx) { return (m / ROOM_W) * roomEl.clientWidth; }
+function n2pY(m) { return ((ROOM_L - m) / ROOM_L) * roomEl.clientHeight; }
+
+function render() {
+  // Remove old items.
+  roomEl.querySelectorAll('.item').forEach((e) => e.remove());
+  const px = roomEl.clientWidth, py = roomEl.clientHeight;
+  for (const f of ctrl.layout.furniture) {
+    const el = document.createElement('div');
+    el.className = 'item' + (f.id === selectedId ? ' selected' : '');
+    el.dataset.id = f.id;
+    el.textContent = f.name;
+    const wpx = (f.width / ROOM_W) * px;
+    const hpx = (f.depth / ROOM_L) * py;
+    el.style.width = wpx + 'px';
+    el.style.height = hpx + 'px';
+    // Center the element on (x, y) in meters (engine y grows up; renderer y down).
+    el.style.left = (m2p(f.x, px) - wpx / 2) + 'px';
+    el.style.top = (n2pY(f.y) - hpx / 2) + 'px';
+    el.style.transform = `rotate(${(-f.rotation * 180 / Math.PI)}deg)`;
+    el.addEventListener('pointerdown', startDrag);
+    el.addEventListener('click', (ev) => { ev.stopPropagation(); select(f.id); });
+    roomEl.appendChild(el);
+  }
+  document.getElementById('dimTop').textContent = formatLength(room.width, 'm');
+  document.getElementById('dimLeft').textContent = formatLength(room.length, 'm');
+  updateReport();
+}
+
+function updateReport() {
+  const report = validate(ctrl);
+  // Highlight colliding items.
+  const collidingIds = new Set();
+  for (const f of report.errors) for (const id of f.furnitureIds) collidingIds.add(id);
+  roomEl.querySelectorAll('.item').forEach((el) => {
+    el.classList.toggle('colliding', collidingIds.has(el.dataset.id));
+  });
+  // Summary.
+  const summary = reportEl;
+  if (report.ok && report.warnings.length === 0) {
+    summary.innerHTML = `<div class="summary ok">${summarize(report)}</div>`;
+  } else if (!report.ok) {
+    summary.innerHTML = `<div class="summary err">${summarize(report)}</div>`;
+  } else {
+    summary.innerHTML = `<div class="summary ok">${summarize(report)}</div>`;
+  }
+  for (const f of report.findings) {
+    const div = document.createElement('div');
+    div.className = 'finding ' + f.level;
+    div.innerHTML = `<strong>${f.level === 'error' ? 'Erreur' : 'Avertissement'}</strong>${explainFinding(f)}`;
+    summary.appendChild(div);
+  }
+}
+
+function select(id) {
+  selectedId = id;
+  const f = ctrl.layout.furniture.find((x) => x.id === id);
+  if (f) {
+    selEl.innerHTML = `<b>${f.name}</b><br>Position : (${f.x.toFixed(2)}, ${f.y.toFixed(2)}) m<br>Taille : ${f.width.toFixed(2)} × ${f.depth.toFixed(2)} m<br>Rotation : ${(f.rotation * 180 / Math.PI).toFixed(0)}°`;
+  } else {
+    selEl.textContent = 'Cliquez sur un meuble pour le sélectionner.';
+  }
+  render();
+}
+
+function startDrag(ev) {
+  ev.preventDefault();
+  const id = ev.currentTarget.dataset.id;
+  select(id);
+  const rect = roomEl.getBoundingClientRect();
+  const f = ctrl.layout.furniture.find((x) => x.id === id);
+  const el = ev.currentTarget;
+  el.setPointerCapture(ev.pointerId);
+  const pxPerMeter = rect.width / ROOM_W;
+  const pyPerMeter = rect.height / ROOM_L;
+  drag = {
+    id, pointerId: ev.pointerId, rect, pxPerMeter, pyPerMeter,
+    offsetX: ev.clientX - (rect.left + (m2p(f.x, rect.width))),
+    offsetY: ev.clientY - (rect.top + (n2pY(f.y))),
+  };
+  el.addEventListener('pointermove', moveDrag);
+  el.addEventListener('pointerup', endDrag, { once: true });
+}
+
+function moveDrag(ev) {
+  if (!drag) return;
+  const f = ctrl.layout.furniture.find((x) => x.id === drag.id);
+  if (!f) return;
+  const xMeters = (ev.clientX - drag.rect.left - drag.offsetX) / drag.pxPerMeter;
+  const yMeters = ROOM_L - (ev.clientY - drag.rect.top - drag.offsetY) / drag.pyPerMeter;
+  // Update the controller: this pushes a new history snapshot per move event.
+  // For a smoother demo we coalesce by replacing the last snapshot; here we
+  // just move (the history will have one entry per pointermove, which is fine
+  // for the demo — the production app would batch).
+  ctrl = move(ctrl, drag.id, { x: xMeters, y: yMeters });
+  // Re-render just the dragged element for speed.
+  const el = roomEl.querySelector(`.item[data-id="${drag.id}"]`);
+  if (el) {
+    const wpx = (f.width / ROOM_W) * drag.rect.width;
+    const hpx = (f.depth / ROOM_L) * drag.rect.height;
+    el.style.left = (xMeters / ROOM_W * drag.rect.width - wpx / 2) + 'px';
+    el.style.top = ((ROOM_L - yMeters) / ROOM_L * drag.rect.height - hpx / 2) + 'px';
+  }
+  select(drag.id);
+}
+
+function endDrag() {
+  drag = null;
+  render();
+}
+
+document.getElementById('btnValidate').onclick = async () => {
+  const suggestions = await deterministicProvider.suggest(room, ctrl.layout);
+  if (suggestions.length === 0) {
+    suggestionsEl.innerHTML = '<b>Aucune suggestion sûre</b> — la disposition actuelle ne se prête pas à une transformation automatique sans risque.';
+    return;
+  }
+  suggestionsEl.innerHTML = '';
+  for (const s of suggestions) {
+    const btn = document.createElement('button');
+    btn.className = 'primary';
+    btn.textContent = s.title;
+    btn.style.display = 'block';
+    btn.style.marginBottom = '6px';
+    btn.style.width = '100%';
+    btn.onclick = () => {
+      // Accept: replace the active layout with the suggestion's layout.
+      ctrl = { ...ctrl, layout: s.layout };
+      selectedId = null;
+      render();
+    };
+    const p = document.createElement('div');
+    p.className = 'hint';
+    p.style.marginBottom = '10px';
+    p.textContent = s.rationale;
+    suggestionsEl.appendChild(btn);
+    suggestionsEl.appendChild(p);
+  }
+};
+
+document.getElementById('btnSnap').onclick = () => {
+  // Align selected to its nearest wall.
+  if (!selectedId) { alert('Sélectionnez un meuble d\'abord.'); return; }
+  const f = ctrl.layout.furniture.find((x) => x.id === selectedId);
+  const walls = ['south', 'north', 'west', 'east'];
+  const dists = {
+    south: f.y - f.depth / 2,
+    north: room.length - (f.y + f.depth / 2),
+    west: f.x - f.width / 2,
+    east: room.width - (f.x + f.width / 2),
+  };
+  const nearest = walls.reduce((a, b) => (dists[a] < dists[b] ? a : b));
+  ctrl = align(ctrl, selectedId, nearest, 0.02);
+  render();
+};
+
+document.getElementById('btnReset').onclick = () => {
+  ctrl = startEditing(room, initialLayout());
+  selectedId = null;
+  render();
+};
+
+// Persistence: pick the best browser store, save/reload the layout.
+let repo = null;
+(async () => {
+  try {
+    const { pickBrowserStore } = await import('../src/persistence/browser/auto-store.js');
+    const store = await pickBrowserStore();
+    repo = createRepository(store);
+    document.getElementById('storeInfo').textContent = 'stockage : ' + (store.constructor.name);
+  } catch (e) {
+    document.getElementById('storeInfo').textContent = 'stockage : indisponible (' + e.message + ')';
+  }
+})();
+
+document.getElementById('btnSave').onclick = async () => {
+  if (!repo) { alert('Aucun stockage disponible.'); return; }
+  const { createProject, setActiveLayout } = await import('../src/domain/project.js');
+  let p = createProject({ name: 'Démo Harmonia', width: ROOM_W, length: ROOM_L, room });
+  p = setActiveLayout(p, snapshot(ctrl));
+  await repo.save(p);
+  alert('Disposition sauvegardée dans le navigateur (' + p.id + ').');
+};
+
+document.getElementById('btnLoad').onclick = async () => {
+  if (!repo) { alert('Aucun stockage disponible.'); return; }
+  const list = await repo.list();
+  if (list.length === 0) { alert('Aucun projet sauvegardé.'); return; }
+  const p = list[0];
+  ctrl = startEditing(room, p.layouts[0]);
+  selectedId = null;
+  render();
+  alert('Projet « ' + p.name + ' » rechargé.');
+};
+
+// Initial render + responsive re-render on resize.
+render();
+window.addEventListener('resize', () => render());
+</script>
+</body>
+</html>
